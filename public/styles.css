@@ -54,7 +54,7 @@ body {
 }
 
 /* Arcos concéntricos rojo + terracota (los de las piezas de promo). */
-.intro::before,
+
 .pantalla-login::before,
 .pie::before {
   content: "";
@@ -80,7 +80,6 @@ body {
   background: var(--negro);
   color: var(--crema);
 }
-.intro::before { right: -20px; bottom: -20px; }
 .intro-in {
   max-width: 1000px;
   margin: 0 auto;
@@ -396,6 +395,5 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
 
 @media (max-width: 560px) {
   .intro::after { width: 100%; opacity: 0.6; }
-  .intro::before { width: 180px; height: 180px; }
   .intro-logo { width: 120px; }
 }
