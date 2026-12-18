@@ -355,7 +355,14 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
   display: grid;
   place-items: center;
 }
-.pantalla-login::after { width: 100%; }
+/* En el PIN: olas más marcadas, ancladas a la esquina inferior derecha
+   (la última fila queda completa contra el borde) y cubriendo más pantalla. */
+.pantalla-login::after {
+  width: 100%;
+  --w: rgb(193 31 49 / .75);
+  background-position: right 0 bottom 0, right 24px bottom 12px;
+  mask-image: radial-gradient(ellipse 110% 85% at 100% 100%, #000 45%, transparent 85%);
+}
 .login { display: grid; justify-items: center; gap: 12px; padding: 30px 20px; text-align: center; }
 .login-logo { width: 170px; height: auto; margin-bottom: 4px; }
 .login-form { display: grid; justify-items: center; gap: 12px; margin-top: 22px; }
@@ -396,6 +403,27 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
 .teclado button.pulsado,
 .teclado button:active { background: var(--rojo); border-color: var(--rojo); }
 .puntos i { transition: none; }
+/* Borrar: solo el ícono, sin círculo, trazo grueso */
+.teclado .tecla-borrar,
+.teclado .tecla-borrar:hover,
+.teclado .tecla-borrar.pulsado,
+.teclado .tecla-borrar:active {
+  border: none;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.tecla-borrar svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--crema);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tecla-borrar.pulsado svg,
+.tecla-borrar:active svg { stroke: var(--rojo); }
 
 @media (max-width: 560px) {
   .intro::after { width: 100%; opacity: 0.6; }
