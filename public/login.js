@@ -40,12 +40,34 @@ input.addEventListener("input", () => {
   pintar();
 });
 
-document.querySelectorAll(".teclado button").forEach((b) =>
-  b.addEventListener("click", () => {
-    if (b.hasAttribute("data-borrar")) input.value = input.value.slice(0, -1);
-    else if (input.value.length < 4) input.value += b.textContent;
-    pintar();
-  })
-);
+function tecla(b) {
+  if (enviando) return;
+  if (b.hasAttribute("data-borrar")) input.value = input.value.slice(0, -1);
+  else if (input.value.length < 4) input.value += b.textContent;
+  pintar();
+}
+
+document.querySelectorAll(".teclado button").forEach((b) => {
+  // Responde apenas el dedo toca la tecla (sin esperar al "click"),
+  // así se puede marcar rápido sin que se pierdan números.
+  b.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    b.classList.add("pulsado");
+    tecla(b);
+  });
+  const soltar = () => b.classList.remove("pulsado");
+  b.addEventListener("pointerup", soltar);
+  b.addEventListener("pointerleave", soltar);
+  b.addEventListener("pointercancel", soltar);
+  // Teclado físico (Tab + Enter): el "click" llega sin toque previo.
+  b.addEventListener("click", (e) => { if (e.detail === 0) tecla(b); });
+});
+
+// En computadora también se puede escribir el PIN con los números del teclado.
+document.addEventListener("keydown", (e) => {
+  if (document.activeElement === input) return;
+  if (/^\d$/.test(e.key) && input.value.length < 4) { input.value += e.key; pintar(); }
+  else if (e.key === "Backspace") { input.value = input.value.slice(0, -1); pintar(); }
+});
 
 document.getElementById("form-pin").addEventListener("submit", (e) => e.preventDefault());

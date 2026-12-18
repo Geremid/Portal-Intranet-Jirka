@@ -55,7 +55,7 @@ body {
 
 /* Arcos concéntricos rojo + terracota (los de las piezas de promo). */
 
-.pantalla-login::before,
+
 .pie::before {
   content: "";
   position: absolute;
@@ -356,7 +356,6 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
   place-items: center;
 }
 .pantalla-login::after { width: 100%; }
-.pantalla-login::before { right: -30px; bottom: -30px; width: 340px; height: 340px; }
 .login { display: grid; justify-items: center; gap: 12px; padding: 30px 20px; text-align: center; }
 .login-logo { width: 170px; height: auto; margin-bottom: 4px; }
 .login-form { display: grid; justify-items: center; gap: 12px; margin-top: 22px; }
@@ -388,10 +387,15 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
   font: inherit;
   font-size: 1.5rem;
   cursor: pointer;
-  transition: background 120ms;
+  touch-action: manipulation; /* sin espera por doble toque/zoom */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.teclado button:hover { background: rgb(250 247 240 / .14); }
+@media (hover: hover) { .teclado button:hover { background: rgb(250 247 240 / .14); } }
+.teclado button.pulsado,
 .teclado button:active { background: var(--rojo); border-color: var(--rojo); }
+.puntos i { transition: none; }
 
 @media (max-width: 560px) {
   .intro::after { width: 100%; opacity: 0.6; }
