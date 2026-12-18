@@ -88,9 +88,9 @@ h2 {
 .promo img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
   cursor: zoom-in;
-  background: #f0ebe4;
+  background: #141414;
 }
 .promo-cuerpo { padding: 12px 14px 16px; }
 .promo-cuerpo h3 { margin: 0 0 6px; font-size: 1.05rem; }
@@ -104,6 +104,32 @@ h2 {
   padding: 3px 8px;
   border-radius: 999px;
 }
+.promo-sin-imagen {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 1.4rem;
+  background: linear-gradient(160deg, var(--tinta) 55%, var(--rojo));
+}
+.promo-icono { font-size: 4rem; line-height: 1; }
+.promo-cuerpo h4 { margin: 14px 0 4px; font-size: 0.85rem; color: var(--gris); text-transform: uppercase; letter-spacing: 0.05em; }
+.promo-cuerpo ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+.promo-cuerpo li { margin: 2px 0; }
+.venta-sugerida {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdf0f1;
+  border-left: 4px solid var(--rojo);
+  font-size: 0.88rem;
+}
+.venta-sugerida p { margin: 4px 0 0; }
 .vacio { color: var(--gris); font-style: italic; }
 
 footer { text-align: center; padding: 20px; font-size: 0.8rem; color: var(--gris); }

@@ -33,17 +33,35 @@ if (vigentes.length === 0) {
 const formato = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "long", timeZone: "UTC" });
 for (const p of vigentes) {
   const card = crear("article", "promo");
-  const img = crear("img");
-  img.src = p.imagen;
-  img.alt = p.titulo;
-  img.loading = "lazy";
-  img.addEventListener("click", () => abrirVisor(p.imagen, p.titulo));
+  let portada;
+  if (p.imagen) {
+    portada = crear("img");
+    portada.src = p.imagen;
+    portada.alt = p.titulo;
+    portada.loading = "lazy";
+    portada.addEventListener("click", () => abrirVisor(p.imagen, p.titulo));
+  } else {
+    // Sin imagen: recuadro de color con el ícono y el título
+    portada = crear("div", "promo-sin-imagen");
+    portada.append(crear("span", "promo-icono", p.icono || "★"), crear("strong", "", p.titulo));
+  }
   const cuerpo = crear("div", "promo-cuerpo");
-  cuerpo.append(crear("h3", "", p.titulo), crear("p", "", p.descripcion));
+  cuerpo.append(crear("h3", "", (p.icono ? p.icono + " " : "") + p.titulo), crear("p", "", p.descripcion));
   if (p.hasta) {
     cuerpo.append(crear("span", "vigencia", "Válida hasta el " + formato.format(new Date(p.hasta))));
   }
-  card.append(img, cuerpo);
+  if (p.terminos && p.terminos.length) {
+    cuerpo.append(crear("h4", "", "Términos y condiciones"));
+    const ul = crear("ul");
+    for (const t of p.terminos) ul.append(crear("li", "", t));
+    cuerpo.append(ul);
+  }
+  if (p.ventaSugerida) {
+    const caja = crear("div", "venta-sugerida");
+    caja.append(crear("strong", "", "💡 Venta sugerida"), crear("p", "", p.ventaSugerida));
+    cuerpo.append(caja);
+  }
+  card.append(portada, cuerpo);
   contPromos.append(card);
 }
 

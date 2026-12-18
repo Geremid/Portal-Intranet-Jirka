@@ -27,12 +27,32 @@ const PORTALES = [
 
 // Promociones vigentes.
 // Para agregar una: guarda la imagen en public/img/promos/ y copia un bloque.
-// "hasta" (AAAA-MM-DD) es opcional: pasada esa fecha la promo se oculta sola.
+// "hasta" (AAAA-MM-DD): pasada esa fecha la promo se oculta sola.
+// "terminos" y "ventaSugerida" son opcionales.
 const PROMOS = [
-  // {
-  //   titulo: "Nombre de la promo",
-  //   descripcion: "Qué incluye, precio y condiciones.",
-  //   imagen: "img/promos/mi-promo.jpg",
-  //   hasta: "2026-12-31",
-  // },
+  {
+    icono: "🍜",
+    titulo: "El frío pide ramen",
+    descripcion: "Por la compra de 2 Shoyu Ramen, el cliente recibe 5 cortes de Maki Furay GRATIS.",
+    imagen: "img/promos/el-frio-pide-ramen.webp",
+    hasta: "2026-12-31",
+    terminos: [
+      "Todos los días, durante todo el horario de atención.",
+      "Exclusivo para consumo en salón.",
+      "No aplica para delivery ni para llevar.",
+    ],
+  },
+  {
+    icono: "🛵",
+    titulo: "Delivery gratis en Huaraz",
+    descripcion: "El cliente recibe su pedido sin costo de envío dentro de la ciudad de Huaraz.",
+    imagen: "img/promos/delivery-gratis-huaraz.webp",
+    hasta: "2026-12-31",
+    terminos: [
+      "Disponible hasta las 6:00 p. m.",
+      "Pedidos por WhatsApp al 976 388 945.",
+      "Exclusivo para delivery.",
+    ],
+    ventaSugerida: "Ofrecer 5 cortes de Maki Acevichado por S/ 9.90 adicionales al pedido (aprobado por Jenrry).",
+  },
 ];
