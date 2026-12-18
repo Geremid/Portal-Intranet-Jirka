@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portal Jirka · Personal</title>
+  <link rel="icon" href="/img/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="pantalla-login">
+  <main class="login">
+    <img src="/img/logo-blanco.png" alt="Jirka" class="login-logo" />
+    <p class="eyebrow">Portal del personal</p>
+    <div class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <form id="form-pin" class="login-form" autocomplete="off">
+      <label for="pin">Ingresa el PIN</label>
+      <div class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autofocus required />
+      <p id="mensaje" class="login-mensaje" role="alert"></p>
+    </form>
+
+    <div class="teclado" aria-label="Teclado numérico">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <span></span><button type="button">0</button><button type="button" data-borrar aria-label="Borrar">⌫</button>
+    </div>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

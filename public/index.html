@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Portal Jirka · Personal</title>
-  <link rel="icon" href="img/logo.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="/img/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="cabecera">
-    <img src="img/logo.png" alt="Jirka" class="logo" />
-    <p class="subtitulo">Portal del personal</p>
+  <header class="intro">
+    <div class="intro-in">
+      <img src="/img/logo-blanco.png" alt="Jirka" class="intro-logo" />
+      <p class="eyebrow">Portal del personal</p>
+      <div class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <button type="button" id="salir" class="btn-salir">Salir</button>
   </header>
 
   <main>
@@ -21,13 +25,65 @@
     </section>
 
     <section>
-      <h2>Promociones vigentes</h2>
+      <div class="titulo-seccion">
+        <h2>Promociones vigentes</h2>
+        <button type="button" id="nueva-promo" class="btn-primario">+ Nueva promo</button>
+      </div>
       <p class="ayuda">Conócelas para ofrecerlas y responder cuando los clientes pregunten.</p>
-      <div id="promos" class="grilla-promos"></div>
+      <div id="promos" class="grilla-promos"><p class="vacio">Cargando promociones…</p></div>
+    </section>
+
+    <section id="seccion-finalizadas" hidden>
+      <h2 class="h2-gris">Promociones finalizadas</h2>
+      <p class="ayuda">Ya no están vigentes: no ofrecerlas.</p>
+      <div id="finalizadas" class="grilla-promos"></div>
     </section>
   </main>
 
-  <footer>Jirka Nikkei · uso interno</footer>
+  <footer class="pie">
+    <div class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p>Jirka · Restaurant Nikkei · uso interno</p>
+  </footer>
+
+  <!-- Formulario de nueva promo -->
+  <dialog id="dialogo-promo" class="dialogo">
+    <form id="form-promo">
+      <h3>Nueva promoción</h3>
+
+      <label class="campo-imagen">
+        <span>Imagen *</span>
+        <input type="file" name="imagen" accept="image/*" required />
+        <img id="vista-previa" alt="" hidden />
+      </label>
+
+      <label>Título *
+        <input name="titulo" maxlength="120" required placeholder="Ej.: 🍣 2x1 en makis" />
+      </label>
+
+      <label>Descripción *
+        <textarea name="descripcion" rows="3" maxlength="1500" required placeholder="Qué recibe el cliente."></textarea>
+      </label>
+
+      <label>Válida hasta *
+        <input type="date" name="hasta" required />
+      </label>
+
+      <label>Términos y condiciones <small>(uno por línea)</small>
+        <textarea name="terminos" rows="4" maxlength="2000" placeholder="Exclusivo para consumo en salón.&#10;No aplica para delivery."></textarea>
+      </label>
+
+      <label>Venta sugerida <small>(opcional)</small>
+        <textarea name="ventaSugerida" rows="2" maxlength="600" placeholder="Qué ofrecer adicional al cliente."></textarea>
+      </label>
+
+      <p id="error-promo" class="error-form" role="alert"></p>
+
+      <div class="acciones">
+        <button type="button" id="cancelar-promo" class="btn-secundario">Cancelar</button>
+        <button type="submit" class="btn-primario" id="publicar">Publicar</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Visor de imagen ampliada -->
   <dialog id="visor">
@@ -35,7 +91,7 @@
     <button type="button" id="visor-cerrar" aria-label="Cerrar">×</button>
   </dialog>
 
-  <script src="datos.js"></script>
-  <script src="app.js"></script>
+  <script src="/datos.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

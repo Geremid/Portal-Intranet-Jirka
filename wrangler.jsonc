@@ -1,8 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portal-intranet-jirka",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    // El servidor revisa el PIN antes de entregar cualquier archivo.
+    "run_worker_first": true
+  },
+  // Aquí se guardan las promociones y sus imágenes.
+  // Cloudflare crea este espacio automáticamente en el primer despliegue.
+  "kv_namespaces": [{ "binding": "PROMOS" }],
+  "vars": {
+    // Huella del PIN general (no el PIN en sí). Para cambiar el PIN, pide que se genere una nueva.
+    "PIN_HASH": "71998723c7970ae18b6c9412e7dd87e45e07b061b77d1e07bba23a776230ca33"
   }
 }
