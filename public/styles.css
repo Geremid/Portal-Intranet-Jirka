@@ -359,14 +359,14 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
    (la última fila queda completa contra el borde) y cubriendo más pantalla. */
 .pantalla-login::after {
   width: 100%;
-  --w: rgb(193 31 49 / .75);
+  --w: rgb(193 31 49 / .5);
   background-position: right 0 bottom 0, right 24px bottom 12px;
   mask-image: radial-gradient(ellipse 110% 85% at 100% 100%, #000 45%, transparent 85%);
 }
 .login { display: grid; justify-items: center; gap: 12px; padding: 30px 20px; text-align: center; }
 .login-logo { width: 170px; height: auto; margin-bottom: 4px; }
 .login-form { display: grid; justify-items: center; gap: 12px; margin-top: 22px; }
-.login-form label { font-size: 0.95rem; color: #d9d2c5; }
+.login-titulo { margin: 0; font-size: 0.95rem; color: #d9d2c5; }
 .login-form input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .puntos { display: flex; gap: 16px; }
 .puntos i {
@@ -389,7 +389,7 @@ dialog#visor::backdrop { background: rgb(0 0 0 / .85); }
   height: 68px;
   border-radius: 50%;
   border: 1px solid rgb(250 247 240 / .25);
-  background: rgb(250 247 240 / .06);
+  background: rgb(13 13 13 / .7);
   color: var(--crema);
   font: inherit;
   font-size: 1.5rem;

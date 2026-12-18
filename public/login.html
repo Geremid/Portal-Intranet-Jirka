@@ -15,9 +15,10 @@
     <div class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></div>
 
     <form id="form-pin" class="login-form" autocomplete="off">
-      <label for="pin">Ingresa el PIN</label>
+      <p class="login-titulo">Ingresa el PIN</p>
       <div class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autofocus required />
+      <!-- Campo interno: nunca recibe foco, así no aparece el teclado del celular/tablet -->
+      <input id="pin" name="pin" type="hidden" />
       <p id="mensaje" class="login-mensaje" role="alert"></p>
     </form>
 

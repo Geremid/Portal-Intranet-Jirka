@@ -32,13 +32,7 @@ async function entrar() {
   input.value = "";
   pintar();
   enviando = false;
-  input.focus();
 }
-
-input.addEventListener("input", () => {
-  input.value = input.value.replace(/\D/g, "").slice(0, 4);
-  pintar();
-});
 
 function tecla(b) {
   if (enviando) return;
@@ -65,7 +59,7 @@ document.querySelectorAll(".teclado button").forEach((b) => {
 
 // En computadora también se puede escribir el PIN con los números del teclado.
 document.addEventListener("keydown", (e) => {
-  if (document.activeElement === input) return;
+  if (enviando) return;
   if (/^\d$/.test(e.key) && input.value.length < 4) { input.value += e.key; pintar(); }
   else if (e.key === "Backspace") { input.value = input.value.slice(0, -1); pintar(); }
 });
