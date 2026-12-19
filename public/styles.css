@@ -159,6 +159,27 @@ h2 {
 .portal h3 { margin: 10px 0 4px; font-size: 1rem; color: var(--rojo); }
 .portal p { margin: 0; font-size: 0.82rem; color: var(--gris); }
 
+/* Acceso + botón Copiar debajo */
+.portal-item { display: flex; flex-direction: column; gap: 8px; }
+.portal-item .portal { flex: 1; }
+.btn-copiar {
+  align-self: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(150 76 51 / .45);
+  background: #fff;
+  color: var(--terracota);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 150ms, color 150ms, border-color 150ms;
+}
+.btn-copiar:hover { border-color: var(--terracota); background: #fbf3ee; }
+.btn-copiar.copiado { background: #e8f5ec; border-color: #2e8b57; color: #1f6b41; }
+
 /* Promociones */
 .grilla-promos {
   display: grid;

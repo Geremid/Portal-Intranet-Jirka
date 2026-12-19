@@ -21,7 +21,44 @@ for (const p of PORTALES) {
   img.alt = "";
   a.append(img, crear("h3", "", p.nombre));
   if (p.descripcion) a.append(crear("p", "", p.descripcion));
-  contPortales.append(a);
+
+  // Botón para copiar "emoji + título" y el link debajo, listo para WhatsApp.
+  const copiar = crear("button", "btn-copiar", "📋 Copiar link");
+  copiar.type = "button";
+  copiar.addEventListener("click", async () => {
+    const texto = `${p.emoji ? p.emoji + " " : ""}${p.nombre}\n${p.enlace}`;
+    const ok = await copiarTexto(texto);
+    copiar.textContent = ok ? "✅ ¡Copiado!" : "No se pudo copiar";
+    copiar.classList.toggle("copiado", ok);
+    clearTimeout(copiar._t);
+    copiar._t = setTimeout(() => {
+      copiar.textContent = "📋 Copiar link";
+      copiar.classList.remove("copiado");
+    }, 2000);
+  });
+
+  const item = crear("div", "portal-item");
+  item.append(a, copiar);
+  contPortales.append(item);
+}
+
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    // Respaldo para navegadores que no dejan usar el portapapeles moderno.
+    const area = crear("textarea");
+    area.value = texto;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    area.remove();
+    return ok;
+  }
 }
 
 // ---------- Promociones ----------
